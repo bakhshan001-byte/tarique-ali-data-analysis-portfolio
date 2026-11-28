@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarique Ali | Data Analysis &amp; Business Intelligence Portfolio</title>
+  <meta name="description" content="Portfolio of Tarique Ali focused strictly on Data Analysis, SQL querying, data cleaning, KPI reporting, and interactive business dashboards.">
+  <meta name="theme-color" content="#7c2d12">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237c2d12'/><text x='50' y='67' font-size='44' text-anchor='middle' fill='%23fef3c7' font-family='sans-serif' font-weight='800'>TA</text></svg>">
+
+  <!-- Fonts: Space Grotesk + Newsreader + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,600;6..72,700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --da-bg: #faf7f2;
+      --da-surface: #ffffff;
+      --da-tint: #f3ece1;
+      --da-ink: #1c1917;
+      --da-muted: #57534e;
+      --da-line: #e2d9cb;
+      --da-accent: #9a3412;
+      --da-accent-soft: rgba(154, 52, 18, 0.1);
+      --da-amber: #b45309;
+      --da-slate: #334155;
+      --da-font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --da-font-serif: 'Newsreader', Georgia, serif;
+      --da-font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    html[data-theme="dark"] {
+      --da-bg: #12100e;
+      --da-surface: #1b1815;
+      --da-tint: #25201b;
+      --da-ink: #f5f2ed;
+      --da-muted: #b5aba0;
+      --da-line: #342d26;
+      --da-accent: #fb923c;
+      --da-accent-soft: rgba(251, 146, 60, 0.14);
+      --da-amber: #fbbf24;
+      --da-slate: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 78px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--da-bg);
+      color: var(--da-ink);
+      font-family: var(--da-font-sans);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .serif-heading {
+      font-family: var(--da-font-serif);
+      color: var(--da-ink);
+      letter-spacing: -0.015em;
+    }
+
+    .mono-text {
+      font-family: var(--da-font-mono);
+    }
+
+    .skip-link {
+      position: fixed;
+      left: -9999px;
+      top: 10px;
+      z-index: 2000;
+      background: var(--da-accent);
+      color: #ffffff;
+      padding: 0.6rem 1rem;
+      border-radius: 0.4rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    /* Top Scroll Meter */
+    #da-meter {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 1400;
+      background: linear-gradient(90deg, var(--da-accent), var(--da-amber));
+    }
+
+    /* Clean Sticky Header */
+    .da-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+      background: color-mix(in srgb, var(--da-surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--da-line);
+    }
+
+    .da-link {
+      color: var(--da-muted) !important;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.45rem 0.65rem !important;
+      border-radius: 0.45rem;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .da-link:hover,
+    .da-link.active {
+      color: var(--da-accent) !important;
+      background: var(--da-accent-soft);
+    }
+
+    /* Editorial Ledger Hero */
+    .da-hero {
+      padding: 4rem 0 3.5rem;
+      border-bottom: 1px solid var(--da-line);
+      background:
+        linear-gradient(135deg, var(--da-accent-soft) 0%, transparent 48%),
+        var(--da-bg);
+    }
+
+    .da-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 0.4rem;
+      background: var(--da-tint);
+      border: 1px solid var(--da-line);
+      color: var(--da-accent);
+      font-family: var(--da-font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .da-photo-frame {
+      background: var(--da-surface);
+      border: 1px solid var(--da-line);
+      border-radius: 0.9rem;
+      padding: 0.85rem;
+      box-shadow: 0 18px 36px -24px rgba(28, 25, 23, 0.35);
+    }
+
+    .da-photo-box {
+      width: 100%;
+      height: 300px;
+      border-radius: 0.65rem;
+      overflow: hidden;
+      background: var(--da-tint);
+    }
+
+    .da-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .da-photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-family: var(--da-font-serif);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--da-accent);
+      background: var(--da-tint);
+    }
+
+    /* Interactive Metric Breakdown Bars (Pure Data Analysis) */
+    .da-breakdown-card {
+      background: var(--da-surface);
+      border: 1px solid var(--da-line);
+      border-radius: 0.9rem;
+      padding: 1.25rem;
+    }
+
+    .metric-row {
+      margin-bottom: 0.85rem;
+    }
+
+    .metric-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .metric-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--da-tint);
+      overflow: hidden;
+      margin-top: 0.3rem;
+    }
+
+    .metric-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--da-accent);
+      transition: width 0.5s ease;
+    }
+
+    .metric-fill.amber {
+      background: var(--da-amber);
+    }
+
+    .metric-fill.slate {
+      background: var(--da-slate);
+    }
+
+    /* Sections & Cards */
+    section.da-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--da-line);
+    }
+
+    .da-kicker {
+      font-family: var(--da-font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--da-accent);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .da-card {
+      background: var(--da-surface);
+      border: 1px solid var(--da-line);
+      border-radius: 0.85rem;
+      padding: 1.45rem;
+      height: 100%;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .da-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--da-accent);
+    }
+
+    .da-tag {
+      display: inline-block;
+      background: var(--da-tint);
+      color: var(--da-ink);
+      border: 1px solid var(--da-line);
+      border-radius: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .da-log-line {
+      border-left: 2px solid var(--da-accent);
+      padding-left: 1.4rem;
+    }
+
+    #da-scroll-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 0.5rem;
+      z-index: 1200;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #da-scroll-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .metric-fill, .da-card { transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div id="da-meter" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="da-topbar">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Primary navigation">
+      <div class="container">
+        <a class="navbar-brand serif-heading fw-bold fs-4 text-decoration-none" href="#top">
+          Tarique Ali
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#daNav" aria-controls="daNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="daNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 my-2 my-lg-0">
+            <li class="nav-item"><a class="nav-link da-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link da-link" href="#education">Education</a></li>
+            <li class="nav-item"><a class="nav-link da-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link da-link" href="#projects">Projects</a></li>
+            <li class="nav-item"><a class="nav-link da-link" href="#case-study">Case Study</a></li>
+            <li class="nav-item"><a class="nav-link da-link" href="#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link da-link" href="#certifications">Certificates</a></li>
+            <li class="nav-item"><a class="nav-link da-link" href="#contact">Contact</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <button id="da-theme-toggle" class="btn btn-outline-secondary btn-sm px-3" type="button" aria-label="Toggle theme">
+                <i class="bi bi-moon-fill me-1" id="da-theme-ico"></i>
+                <span id="da-theme-label">Dark</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header> 
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="da-hero" id="top">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-7">
+            <div class="da-role-pill mb-3">
+              <i class="bi bi-table"></i>
+              <span>DATA ANALYSIS &bull; SQL &bull; REPORTING</span>
+            </div>
+
+            <h1 class="display-4 fw-bold mb-3">
+              Clear business answers from <span style="color: var(--da-accent);">structured data analysis</span> and reporting.
+            </h1>
+
+            <p class="lead text-secondary mb-4" style="max-width: 58ch;">
+              I’m <strong>Tarique Ali</strong>, focused strictly on <strong>Data Analysis</strong> — cleaning spreadsheets and relational tables, writing analytical SQL queries, tracking KPIs, and building clear visual reports.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <a class="btn btn-dark btn-lg px-4 fw-semibold" href="Tarique_Ali_CV.pdf" download>
+                <i class="bi bi-file-earmark-arrow-down me-2"></i>Download CV
+              </a>
+              <a class="btn btn-outline-dark btn-lg px-4 fw-semibold" href="#projects">
+                <i class="bi bi-bar-chart-steps me-2"></i>Analysis Projects
+              </a>
+              <a class="btn btn-outline-secondary btn-lg px-4 fw-semibold" href="#contact">
+                <i class="bi bi-envelope me-2"></i>Contact
+              </a>
+            </div>
+
+            <div class="row g-3 pt-3 border-top">
+              <div class="col-6 col-sm-3">
+                <div class="fw-bold fs-4 mono-text">14+</div>
+                <div class="small text-secondary">Portfolio Blocks</div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div class="fw-bold fs-4 mono-text">3</div>
+                <div class="small text-secondary">Analysis Case Studies</div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div class="fw-bold fs-4 mono-text">100%</div>
+                <div class="small text-secondary">Data Analysis Focus</div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div class="fw-bold fs-4 mono-text">Static</div>
+                <div class="small text-secondary">Vercel Ready</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Tarique Ali Photo + Interactive KPI & Workflow View -->
+          <div class="col-lg-5 d-flex flex-column gap-3">
+            <div class="da-photo-frame">
+              <div class="da-photo-box">
+                <img
+                  data-photo-candidates="tarique.jpeg,tarique.jpg,tarique.png,profile.jpeg,profile.jpg,profile"
+                  alt="Portrait of Tarique Ali"
+                  class="da-photo-img"
+                >
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-2 px-1 small">
+                <span class="fw-semibold">Tarique Ali</span>
+                <span class="mono-text text-secondary">Data Analyst</span>
+              </div>
+            </div>
+
+            <div class="da-breakdown-card">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="h6 fw-bold mb-0"><i class="bi bi-clipboard-data me-2" style="color: var(--da-accent);"></i>Analytical Workflow Breakdown</h2>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Workflow view switcher">
+                  <button type="button" class="btn btn-dark da-mode-btn active" data-mode="effort">Effort</button>
+                  <button type="button" class="btn btn-outline-dark da-mode-btn" data-mode="impact">Decision Value</button>
+                </div>
+              </div>
+
+              <div id="da-bars-container">
+                <div class="metric-row">
+                  <div class="d-flex justify-content-between small">
+                    <span>Data Cleaning &amp; Validation</span>
+                    <span class="mono-text fw-semibold" id="val-clean">35%</span>
+                  </div>
+                  <div class="metric-track">
+                    <div class="metric-fill" id="bar-clean" style="width: 35%;"></div>
+                  </div>
+                </div>
+
+                <div class="metric-row">
+                  <div class="d-flex justify-content-between small">
+                    <span>SQL Joins, Grouping &amp; Filtering</span>
+                    <span class="mono-text fw-semibold" id="val-sql">35%</span>
+                  </div>
+                  <div class="metric-track">
+                    <div class="metric-fill amber" id="bar-sql" style="width: 35%;"></div>
+                  </div>
+                </div>
+
+                <div class="metric-row">
+                  <div class="d-flex justify-content-between small">
+                    <span>KPI Summary &amp; Visual Reporting</span>
+                    <span class="mono-text fw-semibold" id="val-viz">30%</span>
+                  </div>
+                  <div class="metric-track">
+                    <div class="metric-fill slate" id="bar-viz" style="width: 30%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Career Objective -->
+    <section class="da-section" id="about">
+      <div class="container">
+        <span class="da-kicker">01 / Overview</span>
+        <h2 class="fw-bold mb-3">About Me &amp; Career Objective</h2>
+
+        <div class="row g-4 mb-4">
+          <div class="col-lg-6">
+            <p class="text-secondary mb-0">
+              I’m <strong>Tarique Ali</strong>, dedicated strictly to <strong>Data Analysis</strong> — auditing raw records, removing duplicates and missing values, and uncovering trends that explain what happened and why.
+            </p>
+          </div>
+          <div class="col-lg-6">
+            <p class="text-secondary mb-0">
+              I focus on practical business questions, structured SQL querying, spreadsheet/tabular modeling, and clear summary reports rather than heavy software engineering or predictive ML codebases.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="da-card">
+              <div class="fs-4 mb-2" style="color: var(--da-accent);"><i class="bi bi-check2-square"></i></div>
+              <h3 class="h5 fw-bold">Analytical Strengths</h3>
+              <p class="text-secondary small mb-0">Attention to detail, spotting anomalies and outliers, cross-checking totals, and presenting clear takeaways.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="da-card">
+              <div class="fs-4 mb-2" style="color: var(--da-amber);"><i class="bi bi-funnel"></i></div>
+              <h3 class="h5 fw-bold">Data Analysis Focus</h3>
+              <p class="text-secondary small mb-0">Data cleaning, descriptive statistics, SQL aggregations, trend comparisons, and KPI dashboard reporting.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="da-card">
+              <div class="fs-4 mb-2" style="color: var(--da-slate);"><i class="bi bi-briefcase"></i></div>
+              <h3 class="h5 fw-bold">Career Objective</h3>
+              <p class="text-secondary small mb-0">Begin a career as a Junior Data Analyst or Business Analytics Intern helping teams make evidence-backed decisions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="da-section" id="education">
+      <div class="container">
+        <span class="da-kicker">02 / Academic Foundation</span>
+        <h2 class="fw-bold mb-3">Education</h2>
+
+        <div class="da-card">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+            <div>
+              <h3 class="h4 fw-bold mb-1">Bachelor of Science in Software Engineering</h3>
+              <div class="fw-semibold" style="color: var(--da-accent);"><i class="bi bi-building me-1"></i>University of Sindh, Jamshoro, Pakistan</div>
+            </div>
+            <span class="badge bg-dark text-light px-3 py-2">Analytics &amp; Databases</span>
+          </div>
+          <p class="text-secondary mb-0">
+            <strong>Relevant Coursework:</strong> Database Systems, Data Structures &amp; Algorithms, Probability &amp; Statistics, and structured information organization.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Analysis Skills -->
+    <section class="da-section" id="skills">
+      <div class="container">
+        <span class="da-kicker">03 / Core Capabilities</span>
+        <h2 class="fw-bold mb-3">Data Analysis Skills</h2>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="da-card">
+              <h3 class="h5 fw-bold mb-3"><i class="bi bi-server me-2" style="color: var(--da-accent);"></i>SQL &amp; Relational Data</h3>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="da-tag">SELECT &amp; Filtering</span>
+                <span class="da-tag">INNER &amp; LEFT JOINs</span>
+                <span class="da-tag">GROUP BY &amp; HAVING</span>
+                <span class="da-tag">Aggregations</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="da-card">
+              <h3 class="h5 fw-bold mb-3"><i class="bi bi-broom me-2" style="color: var(--da-accent);"></i>Data Cleaning &amp; Prep</h3>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="da-tag">Missing Value Handling</span>
+                <span class="da-tag">Duplicate Removal</span>
+                <span class="da-tag">Format Standardization</span>
+                <span class="da-tag">Data Quality Audits</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="da-card">
+              <h3 class="h5 fw-bold mb-3"><i class="bi bi-file-spreadsheet me-2" style="color: var(--da-accent);"></i>Spreadsheet &amp; Tabular Analysis</h3>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="da-tag">Pivot Summaries</span>
+                <span class="da-tag">Conditional Metrics</span>
+                <span class="da-tag">Variance &amp; Growth %</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="da-card">
+              <h3 class="h5 fw-bold mb-3"><i class="bi bi-graph-up-arrow me-2" style="color: var(--da-accent);"></i>Descriptive Analytics</h3>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="da-tag">Mean, Median &amp; Spread</span>
+                <span class="da-tag">Trend &amp; Seasonality</span>
+                <span class="da-tag">Outlier Detection</span>
+                <span class="da-tag">Cohort Breakdowns</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="da-card">
+              <h3 class="h5 fw-bold mb-3"><i class="bi bi-easel2 me-2" style="color: var(--da-accent);"></i>Dashboards &amp; Reporting</h3>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="da-tag">KPI Scorecards</span>
+                <span class="da-tag">Bar &amp; Trend Charts</span>
+                <span class="da-tag">Executive Summaries</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="da-card">
+              <h3 class="h5 fw-bold mb-3"><i class="bi bi-folder-check me-2" style="color: var(--da-accent);"></i>Documentation &amp; Publishing</h3>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="da-tag">Data Dictionaries</span>
+                <span class="da-tag">Git &amp; GitHub</span>
+                <span class="da-tag">Vercel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Analysis Projects -->
+    <section class="da-section" id="projects">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+          <div>
+            <span class="da-kicker">04 / Analytical Portfolio</span>
+            <h2 class="fw-bold mb-0">Data Analysis Projects</h2>
+          </div>
+          <div class="btn-group" role="group" aria-label="Filter projects by analysis domain">
+            <button type="button" class="btn btn-sm btn-dark da-filter" data-filter="all">All</button>
+            <button type="button" class="btn btn-sm btn-outline-dark da-filter" data-filter="sales">Sales &amp; KPIs</button>
+            <button type="button" class="btn btn-sm btn-outline-dark da-filter" data-filter="operations">Operations &amp; Audit</button>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 da-proj-item" data-domain="sales">
+            <article class="da-card d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Planned</span>
+                <span class="mono-text small text-secondary">SQL &bull; KPIs</span>
+              </div>
+              <h3 class="h5 fw-bold">Retail Sales &amp; Revenue Trend Report</h3>
+              <dl class="mb-0 small flex-grow-1">
+                <dt class="fw-semibold mt-2">Business Question</dt>
+                <dd class="text-secondary mb-1">Which product categories and months drive net revenue and margin shifts?</dd>
+                <dt class="fw-semibold mt-2">Analysis Approach</dt>
+                <dd class="text-secondary mb-1">Clean raw sales rows, join category and region tables, and compute monthly totals and growth rates.</dd>
+                <dt class="fw-semibold mt-2">Deliverable</dt>
+                <dd class="text-secondary mb-0">Planned — KPI summary report &amp; GitHub link to be added upon completion.</dd>
+              </dl>
+            </article>
+          </div> 
+          <div class="col-md-6 col-lg-4 da-proj-item" data-domain="operations">
+            <article class="da-card d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Planned</span>
+                <span class="mono-text small text-secondary">Cleaning &bull; Audit</span>
+              </div>
+              <h3 class="h5 fw-bold">Customer Records &amp; Churn Audit</h3>
+              <dl class="mb-0 small flex-grow-1">
+                <dt class="fw-semibold mt-2">Business Question</dt>
+                <dd class="text-secondary mb-1">How many customer records have missing/duplicate fields, and where is retention dropping?</dd>
+                <dt class="fw-semibold mt-2">Analysis Approach</dt>
+                <dd class="text-secondary mb-1">Audit null rates, deduplicate entries, and segment repeat vs. one-time customers.</dd>
+                <dt class="fw-semibold mt-2">Deliverable</dt>
+                <dd class="text-secondary mb-0">Planned — Data audit log &amp; GitHub link to be added upon completion.</dd>
+              </dl>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 da-proj-item" data-domain="operations">
+            <article class="da-card d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Planned</span>
+                <span class="mono-text small text-secondary">Reporting &bull; Variance</span>
+              </div>
+              <h3 class="h5 fw-bold">Monthly Expense &amp; Budget Variance Tracker</h3>
+              <dl class="mb-0 small flex-grow-1">
+                <dt class="fw-semibold mt-2">Business Question</dt>
+                <dd class="text-secondary mb-1">Which expense buckets exceed planned budgets and show unusual spikes?</dd>
+                <dt class="fw-semibold mt-2">Analysis Approach</dt>
+                <dd class="text-secondary mb-1">Categorize line items, calculate budget-vs-actual variance, and highlight top cost drivers.</dd>
+                <dt class="fw-semibold mt-2">Deliverable</dt>
+                <dd class="text-secondary mb-0">Planned — Variance dashboard &amp; GitHub link to be added upon completion.</dd>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Study -->
+    <section class="da-section" id="case-study">
+      <div class="container">
+        <span class="da-kicker">05 / Analytical Case Study</span>
+        <h2 class="fw-bold mb-2">Case Study: Retail Sales &amp; Revenue Trend Report</h2>
+        <p class="text-secondary mb-4">
+          Planned data analysis case study — final dataset figures and findings will be published once the report is finalized.
+        </p>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="da-card">
+              <h3 class="h5 fw-bold">Analyst Role</h3>
+              <p class="text-secondary small mb-0">Data cleaning, SQL aggregation queries, KPI metric definitions, and chart-backed summary reporting.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="da-card">
+              <h3 class="h5 fw-bold">Analytical Steps</h3>
+              <ul class="text-secondary small ps-3 mb-0">
+                <li>Inspect schema, nulls, dates, and duplicates.</li>
+                <li>Aggregate revenue, order count, and average order value.</li>
+                <li>Compare period-over-period performance.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="da-card">
+              <h3 class="h5 fw-bold">Reporting Choices</h3>
+              <ul class="text-secondary small ps-3 mb-0">
+                <li>Standardized currency &amp; date formats before grouping.</li>
+                <li>Focused KPI cards paired with clear comparison charts.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="da-card">
+              <h3 class="h5 fw-bold">Data Quality Risks</h3>
+              <p class="text-secondary small mb-0">Inconsistent date formatting, returned/cancelled orders skewing totals, and unmapped category labels.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="da-card">
+              <h3 class="h5 fw-bold">Decision Outcome</h3>
+              <p class="text-secondary small mb-0">Actionable visibility into top-performing categories, seasonal peaks, and revenue leakage areas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="da-section" id="experience">
+      <div class="container">
+        <span class="da-kicker">06 / Practice &amp; Training</span>
+        <h2 class="fw-bold mb-3">Experience</h2>
+
+        <div class="da-log-line">
+          <article class="da-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h3 class="h5 fw-bold mb-0">Data Analysis &amp; SQL Practice</h3>
+              <span class="badge bg-dark text-light">Academic &amp; Self-Directed</span>
+            </div>
+            <ul class="text-secondary small ps-3 mb-0">
+              <li class="mb-1">Practiced writing structured SQL queries for filtering, joining, and aggregating tabular records.</li>
+              <li class="mb-1">Built habits around checking data accuracy, handling missing entries, and summarizing key metrics.</li>
+              <li class="mb-0">Organizing analytical work and reports on GitHub with live hosting on Vercel.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications & Achievements -->
+    <section class="da-section" id="certifications">
+      <div class="container">
+        <span class="da-kicker">07 / Credentials &amp; Progress</span>
+        <h2 class="fw-bold mb-2">Certifications &amp; Achievements</h2>
+        <p class="text-secondary mb-4">
+          Current Data Analysis learning milestones in progress:
+        </p>
+
+        <div class="row g-4 mb-4">
+          <div class="col-md-4">
+            <div class="da-card">
+              <span class="badge bg-secondary-subtle text-secondary-emphasis mb-2">In Progress</span>
+              <h3 class="h5 fw-bold">SQL for Data Reporting</h3>
+              <p class="text-secondary small mb-0">Practicing joins, group summaries, and analytical query structure on relational tables.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="da-card">
+              <span class="badge bg-secondary-subtle text-secondary-emphasis mb-2">In Progress</span>
+              <h3 class="h5 fw-bold">Data Cleaning &amp; Quality Checks</h3>
+              <p class="text-secondary small mb-0">Building repeatable checklists for catching duplicates, nulls, and inconsistent values.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="da-card">
+              <span class="badge bg-secondary-subtle text-secondary-emphasis mb-2">In Progress</span>
+              <h3 class="h5 fw-bold">KPI &amp; Dashboard Presentation</h3>
+              <p class="text-secondary small mb-0">Focusing on clean metric layout, comparisons, and concise stakeholder summaries.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="da-card" id="achievements">
+          <h3 class="h5 fw-bold mb-2"><i class="bi bi-trophy me-2" style="color: var(--da-amber);"></i>Achievements</h3>
+          <ul class="text-secondary mb-0 ps-3">
+            <li class="mb-1">Created a dedicated Data Analysis portfolio tailored for analytics roles and internships.</li>
+            <li class="mb-0">Structured projects around clear business questions, SQL querying, and data accuracy.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume, Profiles & Contact -->
+    <section class="da-section" id="contact">
+      <div class="container">
+        <span class="da-kicker">08 / Get In Touch</span>
+        <h2 class="fw-bold mb-3">Resume, Profiles &amp; Contact</h2>
+
+        <div class="row g-4">
+          <div class="col-lg-4" id="resume">
+            <div class="da-card">
+              <h3 class="h5 fw-bold mb-2"><i class="bi bi-file-earmark-pdf me-2" style="color: var(--da-accent);"></i>Resume / CV</h3>
+              <p class="text-secondary small">View or download Tarique Ali’s CV in PDF format.</p>
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <a class="btn btn-dark btn-sm px-3 fw-semibold" href="Tarique_Ali_CV.pdf" target="_blank" rel="noopener">View CV</a>
+                <a class="btn btn-outline-dark btn-sm px-3 fw-semibold" href="Tarique_Ali_CV.pdf" download>Download CV</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4" id="profiles">
+            <div class="da-card">
+              <h3 class="h5 fw-bold mb-2"><i class="bi bi-share me-2" style="color: var(--da-accent);"></i>Profiles</h3>
+              <p class="text-secondary small">Update with Tarique Ali’s active GitHub and LinkedIn links.</p>
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <a class="btn btn-outline-secondary btn-sm px-3 fw-semibold" href="https://github.com/TARIQUE-GITHUB-USERNAME" target="_blank" rel="noopener">
+                  <i class="bi bi-github me-1"></i>GitHub
+                </a>
+                <a class="btn btn-outline-secondary btn-sm px-3 fw-semibold" href="https://www.linkedin.com/in/TARIQUE-LINKEDIN-USERNAME" target="_blank" rel="noopener">
+                  <i class="bi bi-linkedin me-1"></i>LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="da-card">
+              <h3 class="h5 fw-bold mb-2"><i class="bi bi-send me-2" style="color: var(--da-accent);"></i>Contact</h3>
+              <p class="text-secondary small">Available for data analysis internships and entry-level roles. <strong>Sindh, Pakistan</strong>.</p>
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <a class="btn btn-dark btn-sm px-3 fw-semibold" href="mailto:tarique.ali@example.com">Email Tarique</a>
+                <button type="button" class="btn btn-outline-dark btn-sm px-3 fw-semibold" id="da-copy-email" data-email="tarique.ali@example.com">
+                  <i class="bi bi-clipboard me-1"></i>Copy Email
+                </button>
+              </div>
+              <div class="small text-success mt-2 d-none" id="da-copy-alert">Email copied to clipboard!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3 small text-secondary">
+      <div>&copy; <span id="da-year">2026</span> Tarique Ali. Data Analysis Portfolio.</div>
+      <div class="d-flex flex-wrap gap-3">
+        <a class="text-decoration-none text-secondary" href="https://github.com/TARIQUE-GITHUB-USERNAME" target="_blank" rel="noopener">GitHub</a>
+        <a class="text-decoration-none text-secondary" href="https://www.linkedin.com/in/TARIQUE-LINKEDIN-USERNAME" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="text-decoration-none text-secondary" href="mailto:tarique.ali@example.com">Email</a>
+        <a class="text-decoration-none text-secondary" href="#top">Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="da-scroll-top" class="btn btn-dark" type="button" aria-label="Scroll to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      // Photo loader with graceful initials fallback
+      document.querySelectorAll('img[data-photo-candidates]').forEach(function (img) {
+        const candidates = (img.getAttribute('data-photo-candidates') || '')
+          .split(',')
+          .map(function (s) { return s.trim(); })
+          .filter(Boolean);
+        let idx = 0;
+
+        function tryNext() {
+          if (idx >= candidates.length) {
+            const box = document.createElement('div');
+            box.className = 'da-photo-fallback';
+            box.textContent = 'TA';
+            img.replaceWith(box);
+            return;
+          }
+          img.src = candidates[idx++];
+        }
+
+        img.addEventListener('error', tryNext);
+        tryNext();
+      });
+
+      // Year
+      const yr = document.getElementById('da-year');
+      if (yr) yr.textContent = new Date().getFullYear();
+
+      // Theme toggle
+      const htmlEl = document.documentElement;
+      const tBtn = document.getElementById('da-theme-toggle');
+      const tIco = document.getElementById('da-theme-ico');
+      const tLbl = document.getElementById('da-theme-label');
+
+      function applyTheme(mode) {
+        htmlEl.setAttribute('data-theme', mode);
+        htmlEl.setAttribute('data-bs-theme', mode);
+        localStorage.setItem('tarique_da_theme', mode);
+        if (mode === 'dark') {
+          tIco.className = 'bi bi-sun-fill me-1';
+          tLbl.textContent = 'Light';
+        } else {
+          tIco.className = 'bi bi-moon-fill me-1';
+          tLbl.textContent = 'Dark';
+        }
+      }
+
+      const savedTheme = localStorage.getItem('tarique_da_theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      applyTheme(savedTheme);
+
+      tBtn.addEventListener('click', function () {
+        applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      // Collapse mobile nav after link click
+      const navCollapse = document.getElementById('daNav');
+      document.querySelectorAll('#daNav .nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (window.innerWidth < 992 && navCollapse.classList.contains('show')) {
+            bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+          }
+        });
+      });
+
+      // Scroll progress, active link & back-to-top
+      const meter = document.getElementById('da-meter');
+      const topBtn = document.getElementById('da-scroll-top');
+      const links = Array.from(document.querySelectorAll('#daNav .nav-link[href^="#"]'));
+      const targets = links
+        .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+        .filter(Boolean);
+
+      function onScroll() {
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - doc.clientHeight || 1;
+        meter.style.width = ((doc.scrollTop / maxScroll) * 100) + '%';
+        topBtn.classList.toggle('visible', doc.scrollTop > 420);
+
+        const pos = window.scrollY + 120;
+        let current = '';
+        targets.forEach(function (sec) {
+          if (sec.offsetTop <= pos) current = sec.id;
+        });
+        links.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      topBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Workflow breakdown toggle (Effort vs Decision Value)
+      const modes = {
+        effort: { clean: 35, sql: 35, viz: 30 },
+        impact: { clean: 30, sql: 30, viz: 40 }
+      };
+      document.querySelectorAll('.da-mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const mode = btn.getAttribute('data-mode');
+          const data = modes[mode] || modes.effort;
+          document.querySelectorAll('.da-mode-btn').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.classList.toggle('btn-dark', active);
+            b.classList.toggle('btn-outline-dark', !active);
+          });
+          document.getElementById('val-clean').textContent = data.clean + '%';
+          document.getElementById('bar-clean').style.width = data.clean + '%';
+          document.getElementById('val-sql').textContent = data.sql + '%';
+          document.getElementById('bar-sql').style.width = data.sql + '%';
+          document.getElementById('val-viz').textContent = data.viz + '%';
+          document.getElementById('bar-viz').style.width = data.viz + '%';
+        });
+      });
+
+      // Project domain filter
+      const filterBtns = document.querySelectorAll('.da-filter');
+      const projCols = document.querySelectorAll('.da-proj-item');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const domain = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            const isSelected = b === btn;
+            b.classList.toggle('active', isSelected);
+            b.classList.toggle('btn-dark', isSelected);
+            b.classList.toggle('btn-outline-dark', !isSelected);
+          });
+          projCols.forEach(function (col) {
+            const show = domain === 'all' || col.getAttribute('data-domain') === domain;
+            col.classList.toggle('d-none', !show);
+          });
+        });
+      }); 
+      // Copy email
+      const copyBtn = document.getElementById('da-copy-email');
+      const copyAlert = document.getElementById('da-copy-alert');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const email = copyBtn.getAttribute('data-email');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              copyAlert.classList.remove('d-none');
+              setTimeout(function () { copyAlert.classList.add('d-none'); }, 2200);
+            });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
